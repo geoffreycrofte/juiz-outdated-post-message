@@ -95,14 +95,17 @@ msgstr "Si vous voulez désactiver le message de péremption, soyez un ninja !"
 msgid "You can use the %s shortcode to display the outdated message."
 msgstr "Vous pouvez utiliser le shortcode %s pour afficher le message de péremption."
 
-msgid "The shortcode uses the settings below, and respects each post's own options (hide message, custom delay)."
-msgstr "Le shortcode utilise les réglages ci-dessous et respecte les options propres à chaque contenu (masquage du message, délai personnalisé)."
+msgid "The shortcode uses the settings of this page, and respects each post's own options (hide message, custom delay)."
+msgstr "Le shortcode utilise les réglages de cette page et respecte les options propres à chaque contenu (masquage du message, délai personnalisé)."
 
 msgid "Like it? Support this plugin! Thank you."
 msgstr "Vous aimez ce plugin ? Soutenez-le ! Merci."
 
-msgid "Donate"
-msgstr "Faire un don"
+msgid "Donate via PayPal"
+msgstr "Faire un don via PayPal"
+
+msgid "Donate via Revolut"
+msgstr "Faire un don via Revolut"
 
 msgid "Rate it"
 msgstr "Noter le plugin"
@@ -125,3 +128,21 @@ msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] "%s jour"
 msgstr[1] "%s jours"
+
+msgid "Shortcode copied to the clipboard."
+msgstr "Shortcode copié dans le presse-papiers."
+
+msgid "Copy failed: select the shortcode and copy it manually."
+msgstr "La copie a échoué : sélectionnez le shortcode et copiez-le manuellement."
+
+msgid "Preview"
+msgstr "Aperçu"
+
+msgid "Your message on a post that has just become outdated. It updates as you type; your theme may style it differently."
+msgstr "Votre message sur un contenu qui vient de devenir périmé. Il se met à jour pendant la saisie ; votre thème peut le styler différemment."
+
+msgid "Shortcode"
+msgstr "Shortcode"
+
+msgid "Copy the shortcode"
+msgstr "Copier le shortcode"

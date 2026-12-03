@@ -1,49 +1,540 @@
 /* Juiz Outdated Post Message: settings page (Settings > Outdated Post Message). */
 
-/* Version line under the page title: #50575e on #f0f0f1 approx. 6.4:1. */
-#juiz-odpm .jodpm-version {
-	margin-top: 0;
-	color: #50575e;
+#juiz-odpm {
+	--jodpm-accent: var(--wp-admin-theme-color, #2271b1);
+	--jodpm-accent-soft: #f0f6fc;
+	--jodpm-border: #dcdcde;
+	--jodpm-border-strong: #8c8f94; /* 3.3:1 on white: visible control boundary. */
+	--jodpm-muted: #50575e;         /* 7.3:1 on white, 6.4:1 on #f0f0f1. */
+	--jodpm-surface: #fff;
+	--jodpm-subtle: #f6f7f7;
+	--jodpm-radius: 8px;
+	max-width: 1280px;
 }
 
-/* One choice per line inside checkbox / radio groups. */
-#juiz-odpm .jodpm-choice {
+/* ---------- Header ---------- */
+
+#juiz-odpm .jodpm-header {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 12px 0 20px;
+}
+
+#juiz-odpm .jodpm-header__logo {
+	flex: none;
+	width: 52px;
+	height: 52px;
+	border-radius: 14px;
+	background: linear-gradient(135deg, #f8d17a 0%, #f0a24a 55%, #e2703a 100%);
+	box-shadow: 0 6px 16px -6px rgba(226, 112, 58, 0.6);
+	color: #1d2327;
+	font-size: 30px;
+	line-height: 52px;
+	text-align: center;
+}
+
+#juiz-odpm .jodpm-header h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+#juiz-odpm .jodpm-version {
+	display: inline-block;
+	margin: 6px 0 0;
+	padding: 1px 10px;
+	border: 1px solid var(--jodpm-border);
+	border-radius: 999px;
+	background: var(--jodpm-surface);
+	color: var(--jodpm-muted);
+	font-size: 12px;
+}
+
+/* ---------- Layout ---------- */
+
+#juiz-odpm .jodpm-header__text {
+	min-width: 0;
+}
+
+#juiz-odpm .jodpm-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 20px;
+	align-items: start;
+}
+
+@media (min-width: 1100px) {
+	#juiz-odpm .jodpm-layout {
+		grid-template-columns: minmax(0, 1fr) 340px;
+		gap: 24px;
+	}
+
+	#juiz-odpm .jodpm-sidebar {
+		position: sticky;
+		top: 52px; /* Admin bar (32px) + breathing room. */
+	}
+}
+
+/* ---------- Cards ---------- */
+
+#juiz-odpm .jodpm-card {
+	margin: 0 0 20px;
+	padding: 20px 24px;
+	border: 1px solid var(--jodpm-border);
+	border-radius: var(--jodpm-radius);
+	background: var(--jodpm-surface);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+#juiz-odpm .jodpm-card > h2 {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 4px;
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+/* Decorative icon badge in front of each card title ("/ ''" hides it from assistive tech). */
+#juiz-odpm .jodpm-card > h2::before {
+	flex: none;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background: var(--jodpm-accent-soft);
+	color: var(--jodpm-accent);
+	font: normal 20px/32px dashicons;
+	text-align: center;
+	content: "\f111";
+	content: "\f111" / "";
+}
+
+#juiz-odpm .jodpm-card--basics > h2::before    { content: "\f464"; content: "\f464" / ""; }
+#juiz-odpm .jodpm-card--display > h2::before   { content: "\f177"; content: "\f177" / ""; }
+#juiz-odpm .jodpm-card--metabox > h2::before   { content: "\f538"; content: "\f538" / ""; }
+#juiz-odpm .jodpm-card--preview > h2::before   { content: "\f469"; content: "\f469" / ""; }
+#juiz-odpm .jodpm-card--shortcode > h2::before { content: "\f150"; content: "\f150" / ""; }
+#juiz-odpm .jodpm-card--support > h2::before   { content: "\f487"; content: "\f487" / ""; }
+
+#juiz-odpm .juiz_odpm_section_intro,
+#juiz-odpm .jodpm-card__intro {
+	margin: 0 0 4px 44px; /* Aligned with the title text. */
+	color: var(--jodpm-muted);
+}
+
+#juiz-odpm .jodpm-sidebar .jodpm-card__intro {
+	margin-left: 0;
+	margin-top: 12px;
+}
+
+/* Settings API table, stacked: label above its field. */
+#juiz-odpm .jodpm-card .form-table {
+	margin: 8px 0 0;
+}
+
+#juiz-odpm .jodpm-card .form-table,
+#juiz-odpm .jodpm-card .form-table tbody,
+#juiz-odpm .jodpm-card .form-table tr,
+#juiz-odpm .jodpm-card .form-table th,
+#juiz-odpm .jodpm-card .form-table td {
 	display: block;
-	margin: 0 0 0.5em;
+	width: auto;
+}
+
+#juiz-odpm .jodpm-card .form-table tr {
+	padding: 16px 0;
+}
+
+#juiz-odpm .jodpm-card .form-table tr + tr {
+	border-top: 1px solid #f0f0f1;
+}
+
+#juiz-odpm .jodpm-card .form-table tr:last-child {
+	padding-bottom: 4px;
+}
+
+#juiz-odpm .jodpm-card .form-table th {
+	margin: 0 0 10px;
+	padding: 0;
+	font-weight: 600;
+}
+
+#juiz-odpm .jodpm-card .form-table td {
+	margin: 0;
+	padding: 0;
+}
+
+#juiz-odpm .jodpm-card .form-table td fieldset {
+	margin: 0;
+}
+
+/* ---------- Fields ---------- */
+
+#juiz-odpm input[type="number"],
+#juiz-odpm textarea {
+	border-color: var(--jodpm-border-strong);
+	border-radius: 6px;
+}
+
+#juiz-odpm #juiz_odpm_delay {
+	width: 7em;
+	padding-block: 4px;
+	font-size: 15px;
+}
+
+#juiz-odpm .jodpm-unit {
+	margin-left: 4px;
+	color: var(--jodpm-muted);
+}
+
+#juiz-odpm #juiz_odpm_message {
+	padding: 10px 12px;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+#juiz-odpm .description code {
+	padding: 1px 6px;
+	border-radius: 4px;
+	background: var(--jodpm-accent-soft);
+	font-weight: 600;
+}
+
+/* ---------- Choice tiles (native inputs kept visible) ---------- */
+
+#juiz-odpm .jodpm-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr));
+	gap: 12px;
+}
+
+#juiz-odpm .jodpm-tiles--inline {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+#juiz-odpm .jodpm-tiles--inline .jodpm-tile {
+	min-width: 110px;
+}
+
+#juiz-odpm .jodpm-tile {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 12px 14px;
+	border: 1px solid var(--jodpm-border-strong);
+	border-radius: var(--jodpm-radius);
+	background: var(--jodpm-surface);
+	cursor: pointer;
+}
+
+#juiz-odpm .jodpm-tile:hover {
+	border-color: #50575e;
+	background: var(--jodpm-subtle);
+}
+
+#juiz-odpm .jodpm-tile:has(:checked) {
+	border-color: var(--jodpm-accent);
+	background: var(--jodpm-accent-soft);
+	box-shadow: inset 0 0 0 1px var(--jodpm-accent);
+}
+
+#juiz-odpm .jodpm-tile:has(:checked) .jodpm-tile__label {
+	font-weight: 600;
+}
+
+#juiz-odpm .jodpm-tile:has(:focus-visible) {
+	outline: 2px solid var(--jodpm-accent);
+	outline-offset: 2px;
+}
+
+#juiz-odpm .jodpm-tile input {
+	flex: none;
+	margin: 0;
+}
+
+#juiz-odpm .jodpm-tile__label {
+	line-height: 1.35;
 }
 
 /* Decorative post type icons. */
 #juiz-odpm .jodpm-pt-icon {
+	flex: none;
 	width: 20px;
 	height: 20px;
-	vertical-align: middle;
 }
 
 #juiz-odpm .dashicons.jodpm-pt-icon {
-	color: #50575e;
+	color: var(--jodpm-muted);
 }
 
-/* Support links block. */
-#juiz-odpm .jodpm-support {
-	margin-top: 2em;
-	padding: 1em 1.5em;
-	border-top: 1px solid #c3c4c7;
-	background: #fff;
+#juiz-odpm .jodpm-tile:has(:checked) .dashicons.jodpm-pt-icon {
+	color: var(--jodpm-accent);
 }
 
-#juiz-odpm .jodpm-support p {
-	margin-top: 0;
+/* Position tiles: sketch on top, input + label below. */
+#juiz-odpm .jodpm-tiles--positions {
+	grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
 }
 
+#juiz-odpm .jodpm-tiles--positions .jodpm-tile {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	grid-template-areas: "sketch sketch" "input label";
+	align-items: start;
+	gap: 12px 10px;
+}
+
+#juiz-odpm .jodpm-tiles--positions .jodpm-tile input {
+	grid-area: input;
+	margin-top: 2px;
+}
+
+#juiz-odpm .jodpm-tiles--positions .jodpm-tile__label {
+	grid-area: label;
+}
+
+#juiz-odpm .jodpm-sketch {
+	grid-area: sketch;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 5px;
+	box-sizing: border-box;
+	height: 78px; /* Same height whatever the sketch, so labels line up. */
+	padding: 10px;
+	border: 1px solid var(--jodpm-border);
+	border-radius: 6px;
+	background: var(--jodpm-subtle);
+}
+
+#juiz-odpm .jodpm-sketch--top {
+	justify-content: flex-start;
+}
+
+#juiz-odpm .jodpm-sketch--bottom {
+	justify-content: flex-end;
+}
+
+#juiz-odpm .jodpm-sketch span {
+	display: block;
+	height: 5px;
+	border-radius: 3px;
+	background: #c3c4c7;
+}
+
+#juiz-odpm .jodpm-sketch span:nth-child(1) { order: 1; }
+#juiz-odpm .jodpm-sketch span:nth-child(2) { order: 3; }
+#juiz-odpm .jodpm-sketch span:nth-child(3) { order: 4; width: 60%; }
+
+/* The message bar: top, bottom, both, or a dashed "anywhere" for the shortcode. */
+#juiz-odpm .jodpm-sketch::before,
+#juiz-odpm .jodpm-sketch::after {
+	display: none;
+	height: 10px;
+	border-radius: 3px;
+	background: #f0a24a;
+	content: "";
+}
+
+#juiz-odpm .jodpm-sketch--top::before,
+#juiz-odpm .jodpm-sketch--both::before {
+	display: block;
+	order: 0;
+}
+
+#juiz-odpm .jodpm-sketch--bottom::after,
+#juiz-odpm .jodpm-sketch--both::after {
+	display: block;
+	order: 5;
+}
+
+#juiz-odpm .jodpm-sketch--nowhere::before {
+	display: block;
+	order: 2;
+	border: 2px dashed #c25f12;
+	background: transparent;
+	height: 6px;
+}
+
+#juiz-odpm .jodpm-tile:has(:checked) .jodpm-sketch {
+	border-color: var(--jodpm-accent);
+	background: var(--jodpm-surface);
+}
+
+/* ---------- Save bar ---------- */
+
+#juiz-odpm .jodpm-actions {
+	position: sticky;
+	bottom: 0;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 24px;
+	border: 1px solid var(--jodpm-border);
+	border-radius: var(--jodpm-radius);
+	background: rgba(255, 255, 255, 0.96);
+	box-shadow: 0 -6px 16px -10px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Sidebar ---------- */
+
+#juiz-odpm .jodpm-sidebar .jodpm-card {
+	padding: 18px 20px;
+}
+
+/* Preview: the real front-end markup inside a sketched post. */
+#juiz-odpm .jodpm-preview {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 14px;
+	padding: 16px;
+	border: 1px solid var(--jodpm-border);
+	border-radius: 6px;
+	background: var(--jodpm-subtle);
+}
+
+#juiz-odpm .jodpm-preview .juiz-outdated-message {
+	margin: 4px 0;
+	word-wrap: break-word;
+}
+
+#juiz-odpm .jodpm-preview__line {
+	display: block;
+	height: 6px;
+	border-radius: 3px;
+	background: #dcdcde;
+}
+
+#juiz-odpm .jodpm-preview__line--short {
+	width: 55%;
+}
+
+/* Shortcode copy. */
+#juiz-odpm .jodpm-copy {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+#juiz-odpm .jodpm-copy__code {
+	padding: 5px 10px;
+	border: 1px solid var(--jodpm-border);
+	border-radius: 6px;
+	background: var(--jodpm-subtle);
+	font-size: 14px;
+	user-select: all;
+}
+
+#juiz-odpm .jodpm-copy__status {
+	margin: 8px 0 0;
+	color: #00702b; /* 6.1:1 on white. */
+	font-weight: 600;
+}
+
+#juiz-odpm .jodpm-copy__status:empty {
+	margin: 0;
+}
+
+/* Icons inside buttons. */
+#juiz-odpm .button .dashicons {
+	width: 18px;
+	height: 18px;
+	margin: -2px 2px 0 -2px;
+	font-size: 18px;
+	line-height: 1;
+	vertical-align: middle;
+}
+
+/* Support links. */
 #juiz-odpm .jodpm-support-links {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.5em;
-	margin: 0;
+	gap: 8px;
+	margin: 14px 0 0;
 	padding: 0;
 	list-style: none;
 }
 
 #juiz-odpm .jodpm-support-links li {
+	flex: 1 1 100%; /* One full-width button per line in the narrow sidebar. */
 	margin: 0;
+}
+
+#juiz-odpm .jodpm-support-links .button {
+	display: block;
+	text-align: center;
+}
+
+#juiz-odpm .jodpm-card--support > h2 {
+	font-size: 14px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 600px) {
+	#juiz-odpm .jodpm-card,
+	#juiz-odpm .jodpm-sidebar .jodpm-card {
+		padding: 16px;
+	}
+
+	#juiz-odpm .jodpm-actions {
+		padding: 12px 16px;
+	}
+
+	#juiz-odpm .juiz_odpm_section_intro,
+	#juiz-odpm .jodpm-card__intro {
+		margin-left: 0;
+		margin-top: 8px;
+	}
+
+	#juiz-odpm .jodpm-header h1 {
+		font-size: 20px;
+	}
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+	#juiz-odpm .jodpm-tile,
+	#juiz-odpm .jodpm-sketch {
+		transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+	}
+}
+
+/* ---------- Windows high contrast ---------- */
+
+@media (forced-colors: active) {
+	#juiz-odpm .jodpm-card,
+	#juiz-odpm .jodpm-tile,
+	#juiz-odpm .jodpm-actions {
+		border-color: CanvasText;
+	}
+
+	#juiz-odpm .jodpm-tile:has(:checked) {
+		border: 3px solid Highlight;
+	}
+
+	#juiz-odpm .jodpm-sketch span,
+	#juiz-odpm .jodpm-preview__line {
+		border: 1px solid GrayText;
+	}
+
+	#juiz-odpm .jodpm-sketch::before,
+	#juiz-odpm .jodpm-sketch::after {
+		border: 3px solid CanvasText;
+	}
+
+	#juiz-odpm .jodpm-sketch--nowhere::before {
+		border-style: dashed;
+	}
 }

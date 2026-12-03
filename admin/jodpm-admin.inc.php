@@ -48,15 +48,40 @@ if ( ! function_exists( 'add_juiz_odpm_settings_page' ) ) {
 	}
 }
 
-// Stylesheet for the settings page only.
+// Styles and script for the settings page only.
 if ( ! function_exists( 'juiz_odpm_admin_enqueue_styles' ) ) {
 	add_action( 'admin_enqueue_scripts', 'juiz_odpm_admin_enqueue_styles' );
 	function juiz_odpm_admin_enqueue_styles( $hook_suffix ) {
 		if ( 'settings_page_' . JUIZ_ODPM_SLUG !== $hook_suffix ) {
 			return;
 		}
-		wp_enqueue_style( 'juiz-odpm-admin', plugins_url( 'css/juiz-odpm-admin.css', JUIZ_ODPM_FILE ), array(), JUIZ_ODPM_VERSION );
+		// Front-end stylesheet first, so the preview looks like the real message.
+		wp_enqueue_style( 'juiz_outdated_post_message', plugins_url( 'css/juiz-odpm-styles.css', JUIZ_ODPM_FILE ), array(), JUIZ_ODPM_VERSION );
+		wp_enqueue_style( 'juiz-odpm-admin', plugins_url( 'css/juiz-odpm-admin.css', JUIZ_ODPM_FILE ), array( 'dashicons', 'juiz_outdated_post_message' ), JUIZ_ODPM_VERSION );
+
+		wp_enqueue_script( 'juiz-odpm-settings', plugins_url( 'admin/jodpm-settings.js', JUIZ_ODPM_FILE ), array(), JUIZ_ODPM_VERSION, true );
+		wp_localize_script(
+			'juiz-odpm-settings',
+			'jodpmSettings',
+			array(
+				'copied'     => __( 'Shortcode copied to the clipboard.', 'juiz-outdated-post-message' ),
+				'copyFailed' => __( 'Copy failed: select the shortcode and copy it manually.', 'juiz-outdated-post-message' ),
+			)
+		);
 	}
+}
+
+/**
+ * Arguments wrapping a settings section in a card (ignored before WP 5.8).
+ *
+ * @param string $modifier Card modifier, used for its icon.
+ */
+function juiz_odpm_card_section_args( $modifier ) {
+	return array(
+		'before_section' => '<section class="jodpm-card %s">',
+		'after_section'  => '</section>',
+		'section_class'  => 'jodpm-card--' . sanitize_html_class( $modifier ),
+	);
 }
 
 /*
@@ -78,15 +103,15 @@ function add_juiz_odpm_plugin_options() {
 		)
 	);
 
-	add_settings_section( 'juiz_odpm_plugin_basics', __( 'General Settings', 'juiz-outdated-post-message' ), 'juiz_odpm_section_text_basics', JUIZ_ODPM_SLUG );
+	add_settings_section( 'juiz_odpm_plugin_basics', __( 'General Settings', 'juiz-outdated-post-message' ), 'juiz_odpm_section_text_basics', JUIZ_ODPM_SLUG, juiz_odpm_card_section_args( 'basics' ) );
 	add_settings_field( 'juiz_odpm_delay', __( 'Delay before outdated:', 'juiz-outdated-post-message' ), 'juiz_odpm_setting_delay', JUIZ_ODPM_SLUG, 'juiz_odpm_plugin_basics', array( 'label_for' => 'juiz_odpm_delay' ) );
 	add_settings_field( 'juiz_odpm_message', __( 'Your message:', 'juiz-outdated-post-message' ), 'juiz_odpm_setting_message', JUIZ_ODPM_SLUG, 'juiz_odpm_plugin_basics', array( 'label_for' => 'juiz_odpm_message' ) );
 
-	add_settings_section( 'juiz_odpm_plugin_display_in', __( 'Display settings', 'juiz-outdated-post-message' ), 'juiz_odpm_section_text_display', JUIZ_ODPM_SLUG );
+	add_settings_section( 'juiz_odpm_plugin_display_in', __( 'Display settings', 'juiz-outdated-post-message' ), 'juiz_odpm_section_text_display', JUIZ_ODPM_SLUG, juiz_odpm_card_section_args( 'display' ) );
 	add_settings_field( 'juiz_odpm_display_in_types', __( 'Display message in:', 'juiz-outdated-post-message' ), 'juiz_odpm_setting_checkbox_content_type', JUIZ_ODPM_SLUG, 'juiz_odpm_plugin_display_in' );
 	add_settings_field( 'juiz_odpm_display_where', __( 'Display message to the:', 'juiz-outdated-post-message' ), 'juiz_odpm_setting_radio_where', JUIZ_ODPM_SLUG, 'juiz_odpm_plugin_display_in' );
 
-	add_settings_section( 'juiz_odpm_plugin_metaboxes', __( 'Metabox Settings', 'juiz-outdated-post-message' ), 'juiz_odpm_section_text_metaboxes', JUIZ_ODPM_SLUG );
+	add_settings_section( 'juiz_odpm_plugin_metaboxes', __( 'Metabox Settings', 'juiz-outdated-post-message' ), 'juiz_odpm_section_text_metaboxes', JUIZ_ODPM_SLUG, juiz_odpm_card_section_args( 'metabox' ) );
 	add_settings_field( 'juiz_odpm_hide_metabox', __( 'Hide the metabox?', 'juiz-outdated-post-message' ), 'juiz_odpm_setting_hide_metabox', JUIZ_ODPM_SLUG, 'juiz_odpm_plugin_metaboxes' );
 }
 add_action( 'admin_init', 'add_juiz_odpm_plugin_options' );
@@ -119,7 +144,7 @@ if ( ! function_exists( 'juiz_odpm_setting_delay' ) ) {
 		$options = juiz_odpm_get_options();
 
 		echo '<input type="number" name="' . esc_attr( JUIZ_ODPM_SETTING_NAME ) . '[delay_before_outdated]" id="juiz_odpm_delay" value="' . absint( $options['delay_before_outdated'] ) . '" class="small-text" step="1" min="1" aria-describedby="juiz_odpm_delay_unit"> ';
-		echo '<span id="juiz_odpm_delay_unit">' . esc_html__( 'days', 'juiz-outdated-post-message' ) . '</span>';
+		echo '<span id="juiz_odpm_delay_unit" class="jodpm-unit">' . esc_html__( 'days', 'juiz-outdated-post-message' ) . '</span>';
 	}
 }
 
@@ -182,17 +207,19 @@ if ( ! function_exists( 'juiz_odpm_setting_checkbox_content_type' ) ) {
 		$selected = is_array( $options['post_type_concerned'] ) ? $options['post_type_concerned'] : array();
 
 		juiz_odpm_fieldset_open( __( 'Display message in:', 'juiz-outdated-post-message' ) );
+		echo '<div class="jodpm-tiles jodpm-tiles--types">';
 
 		foreach ( juiz_odpm_get_available_post_types() as $post_type ) {
 			$id = 'jodpm_pt_' . $post_type->name;
 
-			echo '<span class="jodpm-choice">';
-			echo '<input type="checkbox" name="' . esc_attr( JUIZ_ODPM_SETTING_NAME ) . '[post_type_concerned][]" id="' . esc_attr( $id ) . '" value="' . esc_attr( $post_type->name ) . '"' . checked( in_array( $post_type->name, $selected, true ), true, false ) . '> ';
-			echo '<label for="' . esc_attr( $id ) . '">' . juiz_odpm_get_post_type_icon( $post_type ) . ' ' . esc_html( $post_type->label ) . '</label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup is escaped in its builder.
-			echo '</span>';
+			echo '<label class="jodpm-tile" for="' . esc_attr( $id ) . '">';
+			echo '<input type="checkbox" name="' . esc_attr( JUIZ_ODPM_SETTING_NAME ) . '[post_type_concerned][]" id="' . esc_attr( $id ) . '" value="' . esc_attr( $post_type->name ) . '"' . checked( in_array( $post_type->name, $selected, true ), true, false ) . '>';
+			echo juiz_odpm_get_post_type_icon( $post_type ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup is escaped in its builder.
+			echo '<span class="jodpm-tile__label">' . esc_html( $post_type->label ) . '</span>';
+			echo '</label>';
 		}
 
-		echo '</fieldset>';
+		echo '</div></fieldset>';
 	}
 }
 
@@ -202,21 +229,26 @@ if ( ! function_exists( 'juiz_odpm_setting_checkbox_content_type' ) ) {
  * @param string $legend  Group name.
  * @param string $key     Option key.
  * @param array  $choices id => array( value, label ).
+ * @param string $variant Tiles modifier: 'positions' adds a decorative layout sketch per value.
  */
-function juiz_odpm_render_radio_group( $legend, $key, $choices ) {
+function juiz_odpm_render_radio_group( $legend, $key, $choices, $variant = 'inline' ) {
 	$options = juiz_odpm_get_options();
 	$current = isset( $options[ $key ] ) ? (string) $options[ $key ] : '';
 
 	juiz_odpm_fieldset_open( $legend );
+	echo '<div class="jodpm-tiles jodpm-tiles--' . esc_attr( sanitize_html_class( $variant ) ) . '">';
 
 	foreach ( $choices as $id => $choice ) {
-		echo '<span class="jodpm-choice">';
-		echo '<input id="' . esc_attr( $id ) . '" value="' . esc_attr( $choice[0] ) . '" name="' . esc_attr( JUIZ_ODPM_SETTING_NAME . '[' . $key . ']' ) . '" type="radio"' . checked( $current, $choice[0], false ) . '> ';
-		echo '<label for="' . esc_attr( $id ) . '">' . esc_html( $choice[1] ) . '</label>';
-		echo '</span>';
+		echo '<label class="jodpm-tile" for="' . esc_attr( $id ) . '">';
+		echo '<input id="' . esc_attr( $id ) . '" value="' . esc_attr( $choice[0] ) . '" name="' . esc_attr( JUIZ_ODPM_SETTING_NAME . '[' . $key . ']' ) . '" type="radio"' . checked( $current, $choice[0], false ) . '>';
+		if ( 'positions' === $variant ) {
+			echo '<span class="jodpm-sketch jodpm-sketch--' . esc_attr( sanitize_html_class( $choice[0] ) ) . '" aria-hidden="true"><span></span><span></span><span></span></span>';
+		}
+		echo '<span class="jodpm-tile__label">' . esc_html( $choice[1] ) . '</span>';
+		echo '</label>';
 	}
 
-	echo '</fieldset>';
+	echo '</div></fieldset>';
 }
 
 // Where to display the message
@@ -230,7 +262,8 @@ if ( ! function_exists( 'juiz_odpm_setting_radio_where' ) ) {
 				'jodpm_w_t' => array( 'top', __( 'Content top', 'juiz-outdated-post-message' ) ),
 				'jodpm_w_2' => array( 'both', __( 'Both', 'juiz-outdated-post-message' ) ),
 				'jodpm_w_0' => array( 'nowhere', __( 'I\'m a ninja, I want to use the shortcode only!', 'juiz-outdated-post-message' ) ),
-			)
+			),
+			'positions'
 		);
 	}
 }
@@ -325,43 +358,84 @@ if ( ! function_exists( 'juiz_odpm_settings_page' ) ) {
 			return;
 		}
 		// Settings errors/notices are printed by core (options-head.php) for Settings subpages.
+
+		// Preview: the message as shown on a post exactly as old as the delay (same rendering as the front end).
+		$options = juiz_odpm_get_options();
+		$now     = time();
+		$elapsed = human_time_diff( $now - absint( $options['delay_before_outdated'] ) * DAY_IN_SECONDS, $now );
+		$preview = str_replace( '##', esc_html( $elapsed ), esc_html( trim( wp_strip_all_tags( (string) $options['outdated_message'] ) ) ) );
 		?>
-		<div id="juiz-odpm" class="wrap">
-			<h1><?php esc_html_e( 'Manage Juiz Outdated Post Message', 'juiz-outdated-post-message' ); ?></h1>
-			<p class="jodpm-version">
-				<?php
-				/* translators: %s: plugin version number. */
-				printf( esc_html__( 'Version %s', 'juiz-outdated-post-message' ), esc_html( JUIZ_ODPM_VERSION ) );
-				?>
-			</p>
+		<div id="juiz-odpm" class="wrap jodpm">
+			<header class="jodpm-header">
+				<span class="jodpm-header__logo dashicons dashicons-clock" aria-hidden="true"></span>
+				<div class="jodpm-header__text">
+					<h1><?php esc_html_e( 'Manage Juiz Outdated Post Message', 'juiz-outdated-post-message' ); ?></h1>
+					<p class="jodpm-version">
+						<?php
+						/* translators: %s: plugin version number. */
+						printf( esc_html__( 'Version %s', 'juiz-outdated-post-message' ), esc_html( JUIZ_ODPM_VERSION ) );
+						?>
+					</p>
+				</div>
+			</header>
+			<hr class="wp-header-end">
 
-			<div class="notice notice-info inline">
-				<p>
+			<div class="jodpm-layout">
+				<form class="jodpm-main" method="post" action="options.php">
 					<?php
-					printf(
-						/* translators: %s: the [outdated] shortcode, displayed as code. */
-						esc_html__( 'You can use the %s shortcode to display the outdated message.', 'juiz-outdated-post-message' ),
-						'<code>[outdated]</code>'
-					);
+					settings_fields( JUIZ_ODPM_SETTING_NAME );
+					do_settings_sections( JUIZ_ODPM_SLUG );
 					?>
-					<?php esc_html_e( 'The shortcode uses the settings below, and respects each post\'s own options (hide message, custom delay).', 'juiz-outdated-post-message' ); ?>
-				</p>
-			</div>
+					<div class="jodpm-actions">
+						<?php submit_button( null, 'primary large', 'submit', false ); ?>
+					</div>
+				</form>
 
-			<form method="post" action="options.php">
-				<?php
-				settings_fields( JUIZ_ODPM_SETTING_NAME );
-				do_settings_sections( JUIZ_ODPM_SLUG );
-				submit_button();
-				?>
-			</form>
+				<div class="jodpm-sidebar">
+					<section class="jodpm-card jodpm-card--preview" aria-labelledby="jodpm-preview-title">
+						<h2 id="jodpm-preview-title"><?php esc_html_e( 'Preview', 'juiz-outdated-post-message' ); ?></h2>
+						<p class="jodpm-card__intro"><?php esc_html_e( 'Your message on a post that has just become outdated. It updates as you type; your theme may style it differently.', 'juiz-outdated-post-message' ); ?></p>
+						<div class="jodpm-preview">
+							<span class="jodpm-preview__line" aria-hidden="true"></span>
+							<div class="juiz-outdated-message">
+								<p class="juiz-outdated-message__text" id="jodpm-preview-text" data-elapsed="<?php echo esc_attr( $elapsed ); ?>"><?php echo $preview; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- both parts escaped above. ?></p>
+							</div>
+							<span class="jodpm-preview__line" aria-hidden="true"></span>
+							<span class="jodpm-preview__line jodpm-preview__line--short" aria-hidden="true"></span>
+						</div>
+					</section>
 
-			<div class="jodpm-support">
-				<p><?php esc_html_e( 'Like it? Support this plugin! Thank you.', 'juiz-outdated-post-message' ); ?></p>
-				<ul class="jodpm-support-links">
-					<li><a class="button button-secondary" href="<?php echo esc_url( 'https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=P39NJPCWVXGDY&lc=FR&item_name=Juiz%20Outdated%20Post%20Message%20%2d%20WP%20Plugin&item_number=%23wp%2djodpm&currency_code=EUR&bn=PP%2dDonationsBF%3abtn_donate_SM%2egif%3aNonHosted' ); ?>"><?php esc_html_e( 'Donate', 'juiz-outdated-post-message' ); ?></a></li>
-					<li><a class="button button-secondary" href="<?php echo esc_url( 'https://wordpress.org/support/plugin/juiz-outdated-post-message/reviews/' ); ?>"><?php esc_html_e( 'Rate it', 'juiz-outdated-post-message' ); ?></a></li>
-				</ul>
+					<section class="jodpm-card jodpm-card--shortcode" aria-labelledby="jodpm-shortcode-title">
+						<h2 id="jodpm-shortcode-title"><?php esc_html_e( 'Shortcode', 'juiz-outdated-post-message' ); ?></h2>
+						<p class="jodpm-card__intro">
+							<?php
+							printf(
+								/* translators: %s: the [outdated] shortcode, displayed as code. */
+								esc_html__( 'You can use the %s shortcode to display the outdated message.', 'juiz-outdated-post-message' ),
+								'<code>[outdated]</code>'
+							);
+							?>
+							<?php esc_html_e( 'The shortcode uses the settings of this page, and respects each post\'s own options (hide message, custom delay).', 'juiz-outdated-post-message' ); ?>
+						</p>
+						<div class="jodpm-copy">
+							<code class="jodpm-copy__code" id="jodpm-shortcode">[outdated]</code>
+							<button type="button" class="button jodpm-copy__button" data-copy-target="jodpm-shortcode" hidden>
+								<span class="dashicons dashicons-clipboard" aria-hidden="true"></span>
+								<?php esc_html_e( 'Copy the shortcode', 'juiz-outdated-post-message' ); ?>
+							</button>
+						</div>
+						<p class="jodpm-copy__status" role="status"></p>
+					</section>
+
+					<section class="jodpm-card jodpm-card--support" aria-labelledby="jodpm-support-title">
+						<h2 id="jodpm-support-title"><?php esc_html_e( 'Like it? Support this plugin! Thank you.', 'juiz-outdated-post-message' ); ?></h2>
+						<ul class="jodpm-support-links">
+							<li><a class="button button-secondary" href="<?php echo esc_url( 'https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=P39NJPCWVXGDY&lc=FR&item_name=Juiz%20Outdated%20Post%20Message%20%2d%20WP%20Plugin&item_number=%23wp%2djodpm&currency_code=EUR&bn=PP%2dDonationsBF%3abtn_donate_SM%2egif%3aNonHosted' ); ?>"><span class="dashicons dashicons-heart" aria-hidden="true"></span> <?php esc_html_e( 'Donate via PayPal', 'juiz-outdated-post-message' ); ?></a></li>
+							<li><a class="button button-secondary" href="<?php echo esc_url( 'https://revolut.me/crofte?note=' . rawurlencode( 'WP Plugin Outdated post message' ) ); ?>"><span class="dashicons dashicons-heart" aria-hidden="true"></span> <?php esc_html_e( 'Donate via Revolut', 'juiz-outdated-post-message' ); ?></a></li>
+							<li><a class="button button-secondary" href="<?php echo esc_url( 'https://wordpress.org/support/plugin/juiz-outdated-post-message/reviews/' ); ?>"><span class="dashicons dashicons-star-filled" aria-hidden="true"></span> <?php esc_html_e( 'Rate it', 'juiz-outdated-post-message' ); ?></a></li>
+						</ul>
+					</section>
+				</div>
 			</div>
 		</div>
 		<?php
