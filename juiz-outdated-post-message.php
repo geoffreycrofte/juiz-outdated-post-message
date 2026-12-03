@@ -3,7 +3,7 @@
 Plugin Name: Juiz OutDated Post Message
 Description: Add a message when your post is out to date (according to your own criteria)
 Author: Geoffrey Crofte
-Version: 1.2.0
+Version: 1.2.1
 Requires at least: 5.0
 Requires PHP: 7.4
 Author URI: https://geoffrey.crofte.fr
@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'JUIZ_ODPM_PLUGIN_NAME', 'Juiz Outdated Post Message' );
-define( 'JUIZ_ODPM_VERSION', '1.2.0' );
+define( 'JUIZ_ODPM_VERSION', '1.2.1' );
 define( 'JUIZ_ODPM_FILE', __FILE__ );
 define( 'JUIZ_ODPM_DIRNAME', basename( __DIR__ ) );
 define( 'JUIZ_ODPM_SLUG', 'juiz-outdated-post-message' );

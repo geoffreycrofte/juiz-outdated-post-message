@@ -94,13 +94,16 @@ msgstr ""
 msgid "You can use the %s shortcode to display the outdated message."
 msgstr ""
 
-msgid "The shortcode uses the settings below, and respects each post's own options (hide message, custom delay)."
+msgid "The shortcode uses the settings of this page, and respects each post's own options (hide message, custom delay)."
 msgstr ""
 
 msgid "Like it? Support this plugin! Thank you."
 msgstr ""
 
-msgid "Donate"
+msgid "Donate via PayPal"
+msgstr ""
+
+msgid "Donate via Revolut"
 msgstr ""
 
 msgid "Rate it"
@@ -124,3 +127,21 @@ msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Shortcode copied to the clipboard."
+msgstr ""
+
+msgid "Copy failed: select the shortcode and copy it manually."
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Your message on a post that has just become outdated. It updates as you type; your theme may style it differently."
+msgstr ""
+
+msgid "Shortcode"
+msgstr ""
+
+msgid "Copy the shortcode"
+msgstr ""

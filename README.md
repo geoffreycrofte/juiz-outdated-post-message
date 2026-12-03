@@ -1,4 +1,4 @@
-Juiz Outdated Post Message v1.2.0
+Juiz Outdated Post Message v1.2.1
 ========================
 WordPress Plugin
 ---------------
