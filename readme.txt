@@ -5,7 +5,7 @@ Tags: outdated, old post, notice, message, content age
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,6 +62,10 @@ You can use one of these two methods:
 3. The message displayed before the content
 
 == Changelog ==
+
+= 1.2.0 =
+* **Block editor**: the per-post options are now a native panel of the sidebar (WordPress 6.6+). The classic editor keeps the metabox.
+* Tested up to WordPress 7.1
 
 = 1.1.0 =
 * **Security**
