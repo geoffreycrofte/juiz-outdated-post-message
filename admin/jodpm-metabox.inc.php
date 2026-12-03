@@ -10,29 +10,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  *****
  */
 
-if ( ! function_exists( 'juiz_odpm_metabox_post_types' ) ) {
-	/**
-	 * Post types that get the metabox: the concerned post types (global
-	 * settings) that are also public and shown in the admin UI.
-	 *
-	 * Must be called inside a hook callback (options helpers translate strings).
-	 *
-	 * @return string[]
-	 */
-	function juiz_odpm_metabox_post_types() {
-		$options   = juiz_odpm_get_options();
-		$concerned = is_array( $options['post_type_concerned'] ) ? $options['post_type_concerned'] : array();
-		$available = get_post_types(
-			array(
-				'public'  => true,
-				'show_ui' => true,
-			)
-		);
-
-		return array_values( array_intersect( $concerned, $available ) );
-	}
-}
-
 if ( ! function_exists( 'juiz_odpm_metaboxes' ) ) {
 	add_action( 'add_meta_boxes', 'juiz_odpm_metaboxes' );
 
@@ -59,8 +36,8 @@ if ( ! function_exists( 'juiz_odpm_metaboxes' ) ) {
 			$post_type,
 			'side',
 			'default',
-			// Classic meta box, still supported in the block editor (compatibility mode).
-			array( '__back_compat_meta_box' => false )
+			// Since 1.2.0, the block editor (WP 6.6+) shows a native panel instead (see includes/jodpm-editor.php).
+			array( '__back_compat_meta_box' => juiz_odpm_has_editor_panel() )
 		);
 	}
 }
