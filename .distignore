@@ -1,0 +1,18 @@
+# Ignore Git folder
+.git/
+.github/
+.gitignore
+.distignore
+
+# AI Related
+.planning/
+.claude/
+
+# Optional: Ignore other common files and folders that shouldn't be deployed
+.DS_Store
+Thumbs.db
+.env
+.idea/
+.vscode/
+README.md
+bash.exe.stackdump
