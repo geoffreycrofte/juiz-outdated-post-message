@@ -1,0 +1,49 @@
+/* Juiz Outdated Post Message: settings page (Settings > Outdated Post Message). */
+
+/* Version line under the page title: #50575e on #f0f0f1 approx. 6.4:1. */
+#juiz-odpm .jodpm-version {
+	margin-top: 0;
+	color: #50575e;
+}
+
+/* One choice per line inside checkbox / radio groups. */
+#juiz-odpm .jodpm-choice {
+	display: block;
+	margin: 0 0 0.5em;
+}
+
+/* Decorative post type icons. */
+#juiz-odpm .jodpm-pt-icon {
+	width: 20px;
+	height: 20px;
+	vertical-align: middle;
+}
+
+#juiz-odpm .dashicons.jodpm-pt-icon {
+	color: #50575e;
+}
+
+/* Support links block. */
+#juiz-odpm .jodpm-support {
+	margin-top: 2em;
+	padding: 1em 1.5em;
+	border-top: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+#juiz-odpm .jodpm-support p {
+	margin-top: 0;
+}
+
+#juiz-odpm .jodpm-support-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+#juiz-odpm .jodpm-support-links li {
+	margin: 0;
+}

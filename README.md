@@ -1,13 +1,13 @@
-Juiz Outdated Post Message v1.0.5
+Juiz Outdated Post Message v1.1.0
 ========================
 WordPress Plugin
 ---------------
-Available on WordPress Extend:
+Available on WordPress.org:
 https://wordpress.org/plugins/juiz-outdated-post-message/
 
 
 This plugin adds a message before or after (or both) your post content when this post is outdated.
-You visitor knows when a post is a little bit outdated and reads the content keeping its age in mind.
+Your visitors know when a post is a little bit outdated and read the content keeping its age in mind.
 
 **Features**
 
@@ -25,7 +25,7 @@ You visitor knows when a post is a little bit outdated and reads the content kee
 French version
 ---------------
 
-<div lang="fr_FR"><p>Ce plugin ajoute un message avant ou après (ou les deux) votre contenu quand celui-ci est périmé.<br>
+<div lang="fr"><p>Ce plugin ajoute un message avant ou après (ou les deux) votre contenu quand celui-ci est périmé.<br>
 Votre visiteur sait quand un post est un peu dépassé et lit le contenu en gardant son âge en tête.</p>
 
 <p><strong>Fonctionnalités</strong></p>

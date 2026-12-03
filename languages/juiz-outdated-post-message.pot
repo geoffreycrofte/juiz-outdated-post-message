@@ -1,0 +1,126 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Juiz Outdated Post Message 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/juiz-outdated-post-message/\n"
+"POT-Creation-Date: 2026-12-03 12:00+0100\n"
+"PO-Revision-Date: 2026-12-03 12:00+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: juiz-outdated-post-message\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "This content was published ## ago. Please read it keeping its age in mind."
+msgstr ""
+
+msgid "Outdated Post Message"
+msgstr ""
+
+msgid "Manage Juiz Outdated Post Message"
+msgstr ""
+
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+msgid "General Settings"
+msgstr ""
+
+msgid "Set general options for your outdated message."
+msgstr ""
+
+msgid "Delay before outdated:"
+msgstr ""
+
+msgid "days"
+msgstr ""
+
+msgid "Your message:"
+msgstr ""
+
+#, php-format
+msgid "Use %s to insert the time elapsed since the publication date."
+msgstr ""
+
+msgid "Display settings"
+msgstr ""
+
+msgid "Choose where you want to display the outdated message on your posts"
+msgstr ""
+
+msgid "Display message in:"
+msgstr ""
+
+msgid "Display message to the:"
+msgstr ""
+
+msgid "Content bottom"
+msgstr ""
+
+msgid "Content top"
+msgstr ""
+
+msgid "Both"
+msgstr ""
+
+msgid "I'm a ninja, I want to use the shortcode only!"
+msgstr ""
+
+msgid "Metabox Settings"
+msgstr ""
+
+msgid "You can hide metabox added by this plugin in your posts' edition pages"
+msgstr ""
+
+msgid "Hide the metabox?"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "You must choose at least one type of content."
+msgstr ""
+
+msgid "Your previous selection has been kept."
+msgstr ""
+
+msgid "If you want to deactivate the outdated message, be a ninja!"
+msgstr ""
+
+#, php-format
+msgid "You can use the %s shortcode to display the outdated message."
+msgstr ""
+
+msgid "The shortcode uses the settings below, and respects each post's own options (hide message, custom delay)."
+msgstr ""
+
+msgid "Like it? Support this plugin! Thank you."
+msgstr ""
+
+msgid "Donate"
+msgstr ""
+
+msgid "Rate it"
+msgstr ""
+
+msgid "Outdated message Options"
+msgstr ""
+
+msgid "Never show the outdated message for this post"
+msgstr ""
+
+msgid "Custom delay for this post (days)"
+msgstr ""
+
+#, php-format
+msgid "Keep 0 to use the global value (%s)."
+msgstr ""
+
+#, php-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] ""
+msgstr[1] ""

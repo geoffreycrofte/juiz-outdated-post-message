@@ -1,11 +1,19 @@
 .juiz-outdated-message {
+	/* Themes can override --jodpm-bg / --jodpm-color on any ancestor (e.g. :root). */
 	margin: 1em 0;
 	padding: 10px 15px;
-	background: #FFF;
-	color: #666;
+	border: 1px solid transparent;
+	background: var(--jodpm-bg, #fff);
+	color: var(--jodpm-color, #595959);
 	line-height: 1.4;
 	font-size: 1em;
-	box-shadow: 1px 1px 4px rgba(0,0,0,.1);
+	box-shadow: 1px 1px 4px rgba(0, 0, 0, .1);
 }
-.jodpm-top {}
-.jodpm-bottom {}
+.juiz-outdated-message__text {
+	margin: 0;
+}
+@media (forced-colors: active) {
+	.juiz-outdated-message {
+		border-color: CanvasText;
+	}
+}
